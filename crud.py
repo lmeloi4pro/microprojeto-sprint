@@ -104,3 +104,4 @@ def emitir_proposta(db: Session, proposta_id: int):
     db.commit()
     db.refresh(prop)
     return prop
+
