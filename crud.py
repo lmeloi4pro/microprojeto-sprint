@@ -1,5 +1,6 @@
 from sqlalchemy.orm import Session
 from fastapi import HTTPException
+from datetime import datetime
 import models, calculations
 
 # ---- Clientes ----
@@ -83,3 +84,23 @@ def criar_proposta(db: Session, cliente_id: int, veiculo_id: int, coberturas_ids
     db.commit()
     db.refresh(proposta)
     return proposta
+
+def detalhar_proposta(db: Session, proposta_id: int):
+    prop = db.get(models.Proposta, proposta_id)
+    if not prop:
+        raise HTTPException(status_code=404, detail="Proposta não encontrada")
+    return prop
+
+def emitir_proposta(db: Session, proposta_id: int):
+    prop = db.get(models.Proposta, proposta_id)
+    if not prop:
+        raise HTTPException(status_code=404, detail="Proposta não encontrada")
+    if prop.status == "emitida":
+        return prop
+    # gera número de apólice (garantindo único). Simples: AP + ano + ID com 6 dígitos
+    if not prop.numero_apolice:
+        prop.numero_apolice = f"AP{datetime.utcnow():%Y}{prop.id:06d}"
+    prop.status = "emitida"
+    db.commit()
+    db.refresh(prop)
+    return prop

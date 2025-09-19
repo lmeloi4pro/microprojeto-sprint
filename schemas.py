@@ -60,5 +60,26 @@ class PropostaOut(BaseModel):
     id: int
     premio_total: float
     status: str
+    numero_apolice: str | None = None
     class Config:
         from_attributes = True
+
+class PropostaCoberturaItem(BaseModel):
+    cobertura_id: int
+    nome: str
+    premio_cobertura: float
+
+class PropostaDetalhe(BaseModel):
+    id: int
+    status: str
+    premio_total: float
+    numero_apolice: str | None = None
+    coberturas: list[PropostaCoberturaItem]
+
+class PropostaEmitida(BaseModel):
+    id: int
+    status: str
+    premio_total: float
+    numero_apolice: str
+    mensagem: str
+        

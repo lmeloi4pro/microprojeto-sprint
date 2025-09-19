@@ -39,6 +39,7 @@ class Proposta(Base):
     veiculo_id: Mapped[int] = mapped_column(ForeignKey("veiculos.id"))
     status: Mapped[str] = mapped_column(String(20))
     premio_total: Mapped[float] = mapped_column(Float)
+    numero_apolice: Mapped[str | None] = mapped_column(String(30), unique=True, nullable=True) 
     criado_em: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
     cliente = relationship("Cliente", back_populates="propostas")
     veiculo = relationship("Veiculo", back_populates="propostas")
@@ -52,3 +53,5 @@ class PropostaCobertura(Base):
     premio_cobertura: Mapped[float] = mapped_column(Float)
     proposta = relationship("Proposta", back_populates="coberturas")
     cobertura = relationship("Cobertura", back_populates="propostas_rel")
+
+    
